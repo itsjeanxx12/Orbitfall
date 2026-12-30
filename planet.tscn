@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dc1nc8d3twj2d"]
+
+[ext_resource type="Texture2D" uid="uid://de1mmkwtuj7xx" path="res://icon.svg" id="1_1odxm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_si53r"]
+radius = 100.0
+
+[node name="Planet" type="StaticBody2D" unique_id=4284279]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1568964810]
+position = Vector2(200.032, 216.032)
+scale = Vector2(1.563, 1.563)
+texture = ExtResource("1_1odxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611137738]
+position = Vector2(200.032, 216.032)
+shape = SubResource("CircleShape2D_si53r")
