@@ -2,10 +2,10 @@ extends CanvasLayer
 
 @export var spaceship: Spaceship
 @export var earth: StaticBody2D
-@onready var velocity_label: Label = $Control/VelocityLabel
-@onready var altitude_label: Label = $Control/AltitudeLabel
-@onready var fuel_bar: ProgressBar = $Control/FuelBar
-@onready var health_bar: ProgressBar = $Control/HealthBar
+@onready var velocity_label: Label = $Control/FlightHUD/VelocityLabel
+@onready var altitude_label: Label = $Control/FlightHUD/AltitudeLabel
+@onready var fuel_bar: ProgressBar = $Control/FlightHUD/FuelBar
+@onready var health_bar: ProgressBar = $Control/FlightHUD/HealthBar
 @onready var fill_style = fuel_bar.get_theme_stylebox("fill") as StyleBoxFlat
 @onready var hfill_style = health_bar.get_theme_stylebox("fill") as StyleBoxFlat
 @onready var game_over: Control = $Control/GameOver

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dc1nc8d3twj2d" path="res://planet.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://b22ls04ph551o" path="res://assets/starfield.png" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b5i01gtbhho0h" path="res://hud.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bq5wygl8nojvl" path="res://pause_screen.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://b2ah3eqa5lpdu" path="res://game_over.tscn" id="5_lquwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
@@ -54,18 +55,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GameOver" parent="HUD/Control" unique_id=961638360 instance=ExtResource("5_lquwl")]
+[node name="Pause Screen" parent="HUD/Control" unique_id=961638360 node_paths=PackedStringArray("spaceship", "flight_hud") instance=ExtResource("5_7mycd")]
+visible = false
+layout_mode = 1
+spaceship = NodePath("../../../Spaceship")
+flight_hud = NodePath("../FlightHUD")
+
+[node name="GameOver" parent="HUD/Control" unique_id=413157893 instance=ExtResource("5_lquwl")]
 visible = false
 layout_mode = 1
 
-[node name="VelocityLabel" type="Label" parent="HUD/Control" unique_id=708267996]
+[node name="FlightHUD" type="Control" parent="HUD/Control" unique_id=2093389397]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VelocityLabel" type="Label" parent="HUD/Control/FlightHUD" unique_id=708267996]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -62.0
+offset_top = 546.0
 offset_right = 292.0
+offset_bottom = 608.0
 grow_vertical = 0
 text = "VEL: 0.0px/s"
 horizontal_alignment = 1
@@ -73,16 +86,17 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 40
 
-[node name="AltitudeLabel" type="Label" parent="HUD/Control" unique_id=1014466531]
+[node name="AltitudeLabel" type="Label" parent="HUD/Control/FlightHUD" unique_id=1014466531]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -292.0
-offset_top = -62.0
-offset_right = -20.0
+offset_left = 820.0
+offset_top = 546.0
+offset_right = 1092.0
+offset_bottom = 608.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Altitude: 0.0 px"
@@ -91,14 +105,14 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 40
 
-[node name="FuelBar" type="ProgressBar" parent="HUD/Control" unique_id=813686383]
+[node name="FuelBar" type="ProgressBar" parent="HUD/Control/FlightHUD" unique_id=813686383]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -148.0
+offset_left = 408.0
 offset_top = 19.0
-offset_right = 152.0
+offset_right = 708.0
 offset_bottom = 49.0
 grow_horizontal = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_lquwl")
@@ -106,14 +120,14 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
 value = 78.0
 show_percentage = false
 
-[node name="HealthBar" type="ProgressBar" parent="HUD/Control" unique_id=1116199810]
+[node name="HealthBar" type="ProgressBar" parent="HUD/Control/FlightHUD" unique_id=1116199810]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -148.0
+offset_left = 408.0
 offset_top = 69.0
-offset_right = 152.0
+offset_right = 708.0
 offset_bottom = 99.0
 grow_horizontal = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_272bh")
@@ -121,7 +135,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_1bvp3")
 value = 100.0
 show_percentage = false
 
-[node name="Label" type="Label" parent="HUD/Control" unique_id=646202880]
+[node name="Label" type="Label" parent="HUD/Control/FlightHUD" unique_id=646202880]
 layout_mode = 0
 offset_left = 381.00003
 offset_top = 26.0
@@ -130,7 +144,7 @@ offset_bottom = 42.0
 scale = Vector2(0.749, 1)
 text = "Fuel"
 
-[node name="Label2" type="Label" parent="HUD/Control" unique_id=1044044403]
+[node name="Label2" type="Label" parent="HUD/Control/FlightHUD" unique_id=1044044403]
 layout_mode = 0
 offset_left = 360.00003
 offset_top = 78.0
