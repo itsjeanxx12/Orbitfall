@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = $Control/HealthBar
 @onready var fill_style = fuel_bar.get_theme_stylebox("fill") as StyleBoxFlat
 @onready var hfill_style = health_bar.get_theme_stylebox("fill") as StyleBoxFlat
+@onready var game_over: Control = $Control/GameOver
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	fuel_bar.max_value = spaceship.max_fuel
@@ -35,5 +36,14 @@ func _process(delta: float) -> void:
 		hfill_style.bg_color = Color("#EAB308")
 	else:
 		hfill_style.bg_color = Color("#22C55E")
+	if spaceship.health <= 0:
+		game_over.show()
+		get_tree().paused = true
+		velocity_label.hide()
+		altitude_label.hide()
+		fuel_bar.hide()
+		health_bar.hide()
+		$Control/Label.hide()
+		$Control/Label2.hide()
 		
 	
