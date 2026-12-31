@@ -104,9 +104,9 @@ texture = ExtResource("1_y26ei")
 texture_filter = 1
 layout_mode = 0
 offset_left = -54.0
-offset_top = 465.0
+offset_top = 464.0
 offset_right = 196.0
-offset_bottom = 715.0
+offset_bottom = 714.0
 texture = ExtResource("4_ftari")
 expand_mode = 1
 
