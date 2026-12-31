@@ -19,7 +19,7 @@ scale = Vector2(5, 5)
 texture = ExtResource("2_7g3nn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=932484459]
-enabled = false
+zoom = Vector2(0.75, 0.75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=29838684]
 shape = SubResource("CircleShape2D_1npos")
