@@ -5,7 +5,7 @@ extends RigidBody2D
 const SPACESHIP_NORM = preload("res://assets/spaceship.png")
 const SPACESHIP_THRUST = preload("res://assets/spaceship_thrust.png")
 @export var planet: Node2D
-@export var gravity_strength: float = 1000000.0
+@export var gravity_strength: float = 800000.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -21,10 +21,8 @@ func _physics_process(delta: float) -> void:
 	var direction = gravity_direction.normalized()
 	var gravity_force = gravity_strength/(distance ** 2)
 	if Input.is_action_pressed("thrust"):
-		$Sprite2D.texture = SPACESHIP_THRUST
 		apply_central_force(Vector2.UP.rotated(rotation) * thrust_force)
 	if Input.is_action_pressed("reverse_thrust"):
-		$Sprite2D.texture = SPACESHIP_THRUST
 		apply_central_force(Vector2.DOWN.rotated(rotation) * thrust_force)
 	if Input.is_action_pressed("rotate_left"):
 		$Sprite2D.texture = SPACESHIP_NORM
@@ -32,5 +30,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("rotate_right"):
 		$Sprite2D.texture = SPACESHIP_NORM
 		apply_torque(rotation_speed)
+	if Input.is_action_pressed("thrust") || Input.is_action_pressed("reverse_thrust"):
+		$Sprite2D.texture = SPACESHIP_THRUST
+	else:
+		$Sprite2D.texture = SPACESHIP_NORM
 	apply_central_force(direction * gravity_force)
 	

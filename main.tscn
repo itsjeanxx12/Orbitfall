@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://byuc1pfdyjxh3" path="res://spaceship.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dc1nc8d3twj2d" path="res://planet.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://b22ls04ph551o" path="res://assets/starfield.png" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://b5i01gtbhho0h" path="res://hud.gd" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1010228014]
 
@@ -22,3 +23,49 @@ repeat_times = 8
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=531340528]
 scale = Vector2(2, 2)
 texture = ExtResource("3_h2yge")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=332654602 node_paths=PackedStringArray("spaceship", "earth")]
+script = ExtResource("4_1bvp3")
+spaceship = NodePath("../Spaceship")
+earth = NodePath("../Planet")
+
+[node name="Control" type="Control" parent="HUD" unique_id=3800204]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VelocityLabel" type="Label" parent="HUD/Control" unique_id=708267996]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -62.0
+offset_right = 292.0
+grow_vertical = 0
+text = "VEL: 0.0px/s"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 40
+
+[node name="AltitudeLabel" type="Label" parent="HUD/Control" unique_id=1014466531]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -292.0
+offset_top = -62.0
+offset_right = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Altitude: 0.0 px"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 40
