@@ -4,7 +4,8 @@ extends RigidBody2D
 @export var rotation_speed: float = 3000.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	preload("res://assets/spaceship.png")
+	preload("res://assets/spaceship_thrust.png")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

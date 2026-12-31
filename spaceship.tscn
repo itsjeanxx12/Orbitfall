@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byuc1pfdyjxh3"]
 
 [ext_resource type="Script" uid="uid://2f7sgua0fat6" path="res://spaceship.gd" id="1_7g3nn"]
-[ext_resource type="Texture2D" uid="uid://de1mmkwtuj7xx" path="res://icon.svg" id="1_y3uy0"]
+[ext_resource type="Texture2D" uid="uid://chb7gk8a1e6ef" path="res://assets/spaceship.png" id="2_7g3nn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1npos"]
 radius = 16.0
@@ -14,10 +14,12 @@ angular_damp = 5.0
 script = ExtResource("1_7g3nn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=482173202]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_y3uy0")
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("2_7g3nn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=932484459]
+enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=29838684]
 shape = SubResource("CircleShape2D_1npos")

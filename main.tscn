@@ -6,7 +6,7 @@
 [node name="Main" type="Node2D" unique_id=1010228014]
 
 [node name="Spaceship" parent="." unique_id=1006411412 instance=ExtResource("1_0xm2m")]
-position = Vector2(500, 100)
+position = Vector2(575, 266)
 
 [node name="Planet" parent="." unique_id=4284279 instance=ExtResource("2_h2yge")]
-position = Vector2(302, 100)
+position = Vector2(1, -32)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc1nc8d3twj2d"]
 
-[ext_resource type="Texture2D" uid="uid://de1mmkwtuj7xx" path="res://icon.svg" id="1_1odxm"]
+[ext_resource type="Texture2D" uid="uid://ddomd5lgqghxk" path="res://assets/earth.png" id="1_1odxm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_si53r"]
 radius = 100.0
@@ -9,9 +9,11 @@ radius = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1568964810]
 position = Vector2(200.032, 216.032)
-scale = Vector2(1.563, 1.563)
+scale = Vector2(6.25, 6.25)
 texture = ExtResource("1_1odxm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611137738]
+texture_filter = 1
+texture_repeat = 1
 position = Vector2(200.032, 216.032)
 shape = SubResource("CircleShape2D_si53r")
